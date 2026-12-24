@@ -40,16 +40,17 @@ jobs:
           yarn install --no-immutable --mode=skip-build
           npx patch-package || true
 
-      - name: Generate Release Keystore
+      - name: Generate Release Keystore and Configure Gradle
         run: |
-          keytool -genkey -v -keystore android/app/xstreaming-release-key.keystore -alias xstreaming -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=XStreaming, OU=Dev, O=XStreaming, L=Internet, S=Internet, C=PL"
+          keytool -genkey -v -keystore android/app/xstreaming-release-key.keystore -alias xstreaming-key -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=XStreaming, OU=Dev, O=XStreaming, L=Internet, S=Internet, C=PL"
+          sed -i '/MYAPP_UPLOAD_/d' android/gradle.properties
+          echo "" >> android/gradle.properties
+          echo "MYAPP_UPLOAD_STORE_FILE=xstreaming-release-key.keystore" >> android/gradle.properties
+          echo "MYAPP_UPLOAD_KEY_ALIAS=xstreaming-key" >> android/gradle.properties
+          echo "MYAPP_UPLOAD_STORE_PASSWORD=android" >> android/gradle.properties
+          echo "MYAPP_UPLOAD_KEY_PASSWORD=android" >> android/gradle.properties
 
       - name: Build Android Release APK
-        env:
-          MYAPP_UPLOAD_STORE_FILE: xstreaming-release-key.keystore
-          MYAPP_UPLOAD_KEY_ALIAS: xstreaming
-          MYAPP_UPLOAD_STORE_PASSWORD: android
-          MYAPP_UPLOAD_KEY_PASSWORD: android
         run: |
           chmod +x android/gradlew
           yarn release:android
