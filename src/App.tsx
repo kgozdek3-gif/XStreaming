@@ -185,7 +185,7 @@ const forSettingsSlide = ({current, inverted, layouts: {screen}}: any) => ({
       {
         translateX: Animated.multiply(
           current.progress.interpolate({
-            inputRange:,
+            inputRange: [0, 1]
             outputRange: [screen.width, 0],
             extrapolate: 'clamp',
           }),
