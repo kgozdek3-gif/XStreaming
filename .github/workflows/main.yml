@@ -27,9 +27,6 @@ jobs:
       - name: Enable Corepack (Yarn 4)
         run: corepack enable
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Setup Rust & Cargo NDK (if required)
         uses: dtolnay/rust-toolchain@stable
         with:
