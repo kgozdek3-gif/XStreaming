@@ -40,23 +40,13 @@ jobs:
           yarn install --no-immutable --mode=skip-build
           npx patch-package || true
 
-      - name: Generate Release Keystore and Configure Gradle
-        run: |
-          keytool -genkey -v -keystore android/app/xstreaming-release-key.keystore -alias xstreaming-key -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=XStreaming, OU=Dev, O=XStreaming, L=Internet, S=Internet, C=PL"
-          sed -i '/MYAPP_UPLOAD_/d' android/gradle.properties
-          echo "" >> android/gradle.properties
-          echo "MYAPP_UPLOAD_STORE_FILE=xstreaming-release-key.keystore" >> android/gradle.properties
-          echo "MYAPP_UPLOAD_KEY_ALIAS=xstreaming-key" >> android/gradle.properties
-          echo "MYAPP_UPLOAD_STORE_PASSWORD=android" >> android/gradle.properties
-          echo "MYAPP_UPLOAD_KEY_PASSWORD=android" >> android/gradle.properties
-
-      - name: Build Android Release APK
+      - name: Build Android APK
         run: |
           chmod +x android/gradlew
-          yarn release:android
+          cd android && ./gradlew assembleProdDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: XStreaming-PL-APK
-          path: android/app/build/outputs/apk/prod/release/*.apk
+          path: android/app/build/outputs/apk/prod/debug/*.apk
