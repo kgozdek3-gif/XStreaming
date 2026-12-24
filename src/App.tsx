@@ -122,7 +122,7 @@ const {LightTheme, DarkTheme} = adaptNavigationTheme({
 });
 
 const PAGE_BACKGROUND_LIGHT = '#FCFBFF';
-const PAGE_BACKGROUND_DARK = '#111320';
+const PAGE_BACKGROUND_DARK = '#000000';
 
 const withPageBackground = (ScreenComponent: any) => {
   const WrappedScreen = (props: any) => {
@@ -185,7 +185,7 @@ const forSettingsSlide = ({current, inverted, layouts: {screen}}: any) => ({
       {
         translateX: Animated.multiply(
           current.progress.interpolate({
-            inputRange: [0, 1],
+            inputRange:,
             outputRange: [screen.width, 0],
             extrapolate: 'clamp',
           }),
@@ -251,7 +251,6 @@ const ThanksBackgroundScreen = withPageBackground(ThanksScreen);
 const HistoryBackgroundScreen = withPageBackground(HistoryScreen);
 const ServerBackgroundScreen = withPageBackground(ServerScreen);
 const SearchBackgroundScreen = withPageBackground(SearchScreen);
-
 function App() {
   const {t} = useTranslation();
   const colorScheme = useColorScheme();
@@ -344,7 +343,7 @@ function App() {
   }, [openTitleShortcut]);
 
   React.useEffect(() => {
-    if (!settings.check_update || updateCheckedRef.current) {
+    if (true || !settings.check_update || updateCheckedRef.current) {
       return;
     }
 
@@ -454,7 +453,11 @@ function App() {
   const paperDarkTheme = applyPrimaryColorToPaperTheme(
     {
       ...MD3DarkTheme,
-      colors: customDarkTheme.colors,
+      colors: {
+        ...customDarkTheme.colors,
+        background: '#000000',
+        surface: '#0A0A0A',
+      },
     },
     'dark',
     primaryColor,
@@ -573,46 +576,6 @@ function App() {
                   name="NativePortraitStream"
                   component={NativePortraitStreamScreen}
                   options={{headerShown: false}}
-                />
-                <RootStack.Screen
-                  name="NanoStream"
-                  component={NanoStreamScreen}
-                  options={{headerShown: false}}
-                />
-                <RootStack.Screen
-                  name="CustomGamepad"
-                  component={CustomGamepadScreen}
-                  options={{headerShown: false}}
-                />
-                <RootStack.Screen
-                  name="VirtualGamepadSettings"
-                  component={VirtualGamepadSettingsBackgroundScreen}
-                  options={{title: t('Custom')}}
-                />
-                <RootStack.Screen
-                  name="HoldButtons"
-                  component={HoldButtonsBackgroundScreen}
-                  options={{title: t('Hold Buttons')}}
-                />
-                <RootStack.Screen
-                  name="VirtualMacroSettings"
-                  component={VirtualMacroSettingsBackgroundScreen}
-                  options={{title: t('Virtual macro settings')}}
-                />
-                <RootStack.Screen
-                  name="Display"
-                  component={DisplaySettingsBackgroundScreen}
-                  options={{title: t('Display')}}
-                />
-                <RootStack.Screen
-                  name="Search"
-                  component={SearchBackgroundScreen}
-                  options={{title: t('Search'), headerShown: false}}
-                />
-                <RootStack.Screen
-                  name="Friends"
-                  component={FriendsBackgroundScreen}
-                  options={{title: t('Friends')}}
                 />
                 <RootStack.Screen
                   name="Achivements"
