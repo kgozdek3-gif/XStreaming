@@ -146,7 +146,6 @@ export default {
     "If your joystick's maximum value doesn't reach the expected level, you can set maximum value compensation":
       'Jeśli maksymalne wychylenie drążka nie osiąga pełnego zakresu, skonfiguruj kompensację wartości maksymalnej.',
     'Set region': 'Ustaw region',
-```typescript
     'The signaling server is a server for stream negotiation. If the host cannot connect, please try modifying this option':
       'Serwer sygnalizacyjny służy do nawiązywania połączenia. Jeśli konsola lub gra w chmurze nie może się połączyć, spróbuj zmienić tę opcję.',
     'Prioritize using IPv6 connection': 'Priorytetyzuj połączenie IPv6',
