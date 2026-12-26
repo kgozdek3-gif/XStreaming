@@ -443,12 +443,6 @@ public class VideoProcessingGLSurfaceView extends GLSurfaceView {
 + "  c = mix(vec3(luma), c, 1.18);\n"
 + "  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);\n"
 + "}\n";
-+ "  c += vec3((rnd - 0.5) * 0.004);\n"
-+ "  c = (c - 0.5) * 1.08 + 0.5;\n"
-+ "  float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));\n"
-+ "  c = mix(vec3(luma), c, 1.18);\n"
-+ "  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);\n"
-+ "}\n";
             int vShader = compileShader(GLES20.GL_VERTEX_SHADER, vs);
             int fShader = compileShader(GLES20.GL_FRAGMENT_SHADER, fs);
             if (vShader == 0 || fShader == 0) {
