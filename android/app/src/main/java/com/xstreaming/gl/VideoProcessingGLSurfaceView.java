@@ -430,8 +430,14 @@ public class VideoProcessingGLSurfaceView extends GLSurfaceView {
                     + "uniform samplerExternalOES sTexture;\n"
                     + "varying vec2 vTexCoord;\n"
                     + "void main() {\n"
-                    + "  gl_FragColor = texture2D(sTexture, vTexCoord);\n"
-                    + "}\n";
++ "  vec3 c = texture2D(sTexture, vTexCoord).rgb;\n"
++ "  float rnd = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);\n"
++ "  c += vec3((rnd - 0.5) * 0.004);\n"
++ "  c = (c - 0.5) * 1.08 + 0.5;\n"
++ "  float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));\n"
++ "  c = mix(vec3(luma), c, 1.18);\n"
++ "  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);\n"
++ "}\n";
             int vShader = compileShader(GLES20.GL_VERTEX_SHADER, vs);
             int fShader = compileShader(GLES20.GL_FRAGMENT_SHADER, fs);
             if (vShader == 0 || fShader == 0) {
